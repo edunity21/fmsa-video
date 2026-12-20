@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>이어 온 음악사랑, 함께 짓는 내일 — 미래음악사랑연구회</title>
+<meta name="description" content="미래음악사랑연구회 회원 모집 영상 · 3분 32초">
+<meta property="og:title" content="이어 온 음악사랑, 함께 짓는 내일 — 미래음악사랑연구회">
+<meta property="og:description" content="미래음악사랑연구회 회원 모집 영상 · 3분 32초">
+<meta property="og:image" content="https://edunity21.github.io/fmsa-video/poster-pc.jpg">
+<meta name="theme-color" content="#0B0E17">
+<link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#0B0E17;color:#E8ECF4;font-family:system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;overflow:hidden}
+#v{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;background:#0B0E17;-webkit-touch-callout:none}
+#start{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:14px;padding:0 6vw max(9vh,48px);text-align:center;background:linear-gradient(180deg,rgba(7,9,16,0) 46%,rgba(7,9,16,.88) 88%);cursor:pointer}
+#start[hidden],#end[hidden]{display:none}
+#start b{font-size:clamp(15px,4vw,19px);font-weight:700;color:#0B0E17;background:#fff;border-radius:999px;padding:14px 28px;box-shadow:0 0 44px rgba(108,192,249,.35)}
+#start span{font-size:13px;color:#C6CEDC}
+#end{position:fixed;left:0;right:0;bottom:max(11vh,70px);display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:0 6vw}
+#end a,#end button{font:inherit;font-size:15px;font-weight:600;text-decoration:none;border-radius:999px;padding:12px 20px;cursor:pointer;border:1px solid #39425A;background:rgba(11,14,23,.9);color:#E8ECF4}
+#end a.y{background:#fff;border-color:#fff;color:#0B0E17}
+</style>
+</head>
+<body>
+<video id="v" playsinline controls controlslist="nodownload" preload="metadata" poster="poster-pc.jpg" src="fmsa-onetake-pc.mp4"></video>
+<div id="start"><b>▶ 영상 보기</b><span>미래음악사랑연구회 · 3분 32초 · 소리와 함께 보세요</span></div>
+<div id="end" hidden><button id="again" type="button">↻ 다시 보기</button><a class="y" href="https://edunity21.github.io/jnjmuse-mag/">OPEN SCORE Vol.01 보기 →</a></div>
+<script>
+/* 영상은 PC용(가로 1920×1080) 한 가지다. 세로 화면에서는 가로 영상이 화면 폭에 맞춰 줄어든다 */
+const v = document.getElementById('v'), start = document.getElementById('start'), end = document.getElementById('end');
+start.addEventListener('click', () => { start.hidden = true; v.play(); });
+v.addEventListener('play', () => { start.hidden = true; end.hidden = true; });
+v.addEventListener('ended', () => { end.hidden = false; });
+document.getElementById('again').addEventListener('click', () => { v.currentTime = 0; v.play(); });
+/* 다운로드 버튼을 숨긴다: 재생기 메뉴의 '다운로드'(controlslist="nodownload")와 마우스 오른쪽 클릭의 '동영상 저장'.
+   파일 주소는 공개돼 있어 완전히 막지는 못하고, 쉽게 받아 가지 못하게 하는 정도다 */
+v.addEventListener('contextmenu', e => e.preventDefault());
+</script>
+</body>
+</html>
